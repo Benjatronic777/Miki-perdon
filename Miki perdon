@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Miki...</title>
+
+<style>
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin-top: 100px;
+  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+}
+
+h1 {
+  font-size: 40px;
+  color: #333;
+}
+
+p {
+  font-size: 20px;
+  color: #555;
+}
+
+button {
+  font-size: 20px;
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#si {
+  background-color: #4CAF50;
+  color: white;
+}
+
+#no {
+  background-color: #ff4d4d;
+  color: white;
+  position: absolute;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Gfa... me perdonas?</h1>
+<p id="mensaje">Te juro que no fue mi intencion miki perdon.</p>
+
+<button id="si">Sí</button>
+<button id="no">No</button>
+
+<script>
+// BOTÓN SÍ
+document.getElementById("si").addEventListener("click", function() {
+  document.body.innerHTML = "<h1>Gracias Miki, nunca volverá a pasar te lo juro</h1>";
+});
+
+// BOTÓN NO (imposible de presionar)
+function moverBoton() {
+  let frases = [
+    "POR QUE SIGUES DICIENDO QUE NO",
+    "Try de nuevo, boss",
+    "NO PUEDES NO OTRA VEZ",
+    "KARIRA TE ESTA DICIENDO QUE NO ME PERDONES VERDAD",
+    "No seas así 😢"
+  ];
+
+  let random = Math.floor(Math.random() * frases.length);
+  document.getElementById("mensaje").innerText = frases[random];
+
+  let x = Math.random() * (window.innerWidth - 120);
+  let y = Math.random() * (window.innerHeight - 60);
+
+  let boton = document.getElementById("no");
+  boton.style.left = x + "px";
+  boton.style.top = y + "px";
+}
+
+// Eventos del botón NO
+let botonNo = document.getElementById("no");
+botonNo.addEventListener("mouseover", moverBoton);
+botonNo.addEventListener("click", moverBoton);
+
+</script>
+
+</body>
+</html>
